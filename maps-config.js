@@ -8,7 +8,7 @@ const WEB_SHARE_CONFIG = {
     title: "VICE CONDO - ROBLOX (18+ MATURE EDITION)",
     description: "Adaptasi dunia terbuka bertema GTA VI pertama di Roblox dengan standar realistis 18+. Pilih server dan masuk ke kota sekarang.",
     // Foto pratinjau utama saat link web dibagikan ke WhatsApp / media sosial
-    shareImage: "images/webfoto.jpg"
+    shareImage: "images/webfoto.jpeg"
 };
 
 const ROBLOX_MAPS = [

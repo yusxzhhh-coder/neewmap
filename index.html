@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICE CONDO - ROBLOX</title>
+    <!-- Open Graph / WhatsApp / Social Share Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="VICE CONDO - ROBLOX (18+ MATURE EDITION)">
+    <meta property="og:description" content="Adaptasi dunia terbuka bertema GTA VI pertama di Roblox dengan standar realistis 18+. Pilih server dan masuk ke kota sekarang.">
+    <meta property="og:image" content="images/webfoto.jpg">
+    <meta property="og:image:secure_url" content="images/webfoto.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VICE CONDO - ROBLOX (18+ MATURE EDITION)">
+    <meta name="twitter:description" content="Adaptasi dunia terbuka bertema GTA VI pertama di Roblox dengan standar realistis 18+. Pilih server dan masuk ke kota sekarang.">
+    <meta name="twitter:image" content="images/webfoto.jpg">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        ultra: {
+                            white: '#FAFAFA',
+                            paper: '#F2F2F2',
+                            ash: '#E4E4E7',
+                            silver: '#A1A1AA',
+                            slate: '#52525B',
+                            charcoal: '#27272A',
+                            void: '#121214',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --ultra-white: #FAFAFA;
+            --ultra-paper: #F2F2F2;
+            --ultra-ash: #E4E4E7;
+            --ultra-silver: #A1A1AA;
+            --ultra-slate: #52525B;
+            --ultra-charcoal: #27272A;
+            --ultra-void: #121214;
+        }
+
+        /* Scrollbar Monokrom Minimalis */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--ultra-white);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--ultra-slate);
+        }
+
+        /* Hover Kartu Ultralist */
+        .ultra-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.35s ease;
+        }
+        .ultra-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--ultra-void);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Status Aktif Tombol Distrik */
+        .district-btn.active {
+            border-color: var(--ultra-void);
+            background-color: #FFFFFF;
+        }
+
+        /* =====================================================================
+           ANIMASI ULTRALIST EDITORIAL (SWISS DESIGN MOTION)
+           ===================================================================== */
+        .nav-underline {
+            position: relative;
+        }
+        .nav-underline::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 4px;
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--ultra-void);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--delay, 0ms);
+            will-change: opacity, transform;
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.98) translateY(16px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal-scale.is-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        @keyframes ultraMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: ultraMarquee 26s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        .district-fade {
+            animation: districtBlurIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes districtBlurIn {
+            0% {
+                opacity: 0.35;
+                filter: blur(4px);
+                transform: translateY(6px);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-ultra-white text-ultra-void font-sans antialiased selection:bg-ultra-void selection:text-ultra-white overflow-x-hidden">
+
+    <!-- ================= NOTIFIKASI TOAST INTERAKTIF ================= -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-40 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-ultra-void text-white px-5 py-3.5 rounded-xl shadow-xl border border-ultra-charcoal flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+            <span id="toastText" class="font-mono text-xs tracking-wide">Pesan sistem</span>
+        </div>
+    </div>
+
+    <!-- ================= NAVIGASI ULTRALIST ================= -->
+    <header class="sticky top-0 z-30 bg-ultra-white/90 backdrop-blur-xl border-b border-ultra-ash transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-ultra-void text-white flex items-center justify-center font-black text-xs sm:text-sm tracking-tighter group-hover:scale-105 transition-transform">
+                    VI
+                </div>
+                <div>
+                    <span class="font-black tracking-tight text-sm sm:text-lg block leading-none">VICE CONDO</span>
+                    <span class="font-mono text-[9px] sm:text-[10px] tracking-widest text-ultra-slate uppercase">ROBLOX CONDO EDITION</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-7 font-mono text-xs tracking-wider uppercase text-ultra-slate">
+                <a href="#showcase" data-i18n="nav_preview" class="nav-underline hover:text-ultra-void transition-colors py-2">01. LIVE PREVIEW</a>
+                <a href="#play-now" data-i18n="nav_access" class="nav-underline hover:text-ultra-void transition-colors py-2">02. AKSES MAP</a>
+            </nav>
+
+            <!-- CTA, Language Indicator & Mobile Toggle -->
+            <div class="flex items-center gap-1.5 sm:gap-3">
+                <div class="relative flex items-center">
+                    <select id="langSelector" aria-label="Pilih Bahasa" class="appearance-none pl-2.5 pr-6 sm:pl-3 sm:pr-7 py-2 rounded-lg border border-ultra-ash bg-ultra-paper hover:bg-ultra-ash text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-ultra-void cursor-pointer focus:outline-none">
+                        <option value="id">ID</option>
+                        <option value="en">EN</option>
+                    </select>
+                    <i data-lucide="globe" class="w-3 h-3 text-ultra-slate absolute right-2 pointer-events-none"></i>
+                </div>
+
+                <a href="#play-now" class="magnetic-btn px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-ultra-void text-white hover:bg-ultra-charcoal text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-all active:scale-95 flex items-center gap-1.5">
+                    <span data-i18n="btn_play_now">JOIN MAP</span>
+                    <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <button id="mobileMenuBtn" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg border border-ultra-ash bg-white text-ultra-void active:scale-95 transition-transform">
+                    <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-ultra-ash bg-ultra-white/95 backdrop-blur-xl px-4 py-4 space-y-1.5 font-mono text-xs uppercase shadow-lg">
+            <a href="#showcase" data-i18n="nav_preview" class="mobile-link flex items-center justify-between p-3.5 rounded-xl bg-ultra-paper/60 hover:bg-ultra-paper text-ultra-void">
+                <span>01. LIVE PREVIEW</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-ultra-slate"></i>
+            </a>
+            <a href="#play-now" data-i18n="nav_access" class="mobile-link flex items-center justify-between p-3.5 rounded-xl bg-ultra-void text-white">
+                <span>02. JOIN GAME / PILIH SERVER</span>
+                <i data-lucide="play" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= 01. HERO SECTION & LIVE MP4 VIDEO SHOWCASE ================= -->
+    <section id="showcase" class="relative pt-6 pb-12 sm:pt-14 sm:pb-20 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="reveal-up flex flex-wrap items-center justify-between gap-2 sm:gap-4 mb-5 sm:mb-6 font-mono text-[10px] sm:text-xs text-ultra-slate">
+            <div class="flex items-center gap-2 bg-ultra-paper px-3 py-1.5 rounded-full border border-ultra-ash">
+                <span class="w-2 h-2 rounded-full bg-ultra-void animate-pulse"></span>
+                <span data-i18n="server_status">SERVER STATUS: ONLINE (248/330S PLAYERS)</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <span data-i18n="rating_label">RATING: 18+ MATURE</span>
+                <span>•</span>
+                <span data-i18n="genre_label">GENRE: SEX AND HARDCORE</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-end mb-8 sm:mb-10">
+            <div class="lg:col-span-8 reveal-up" style="--delay: 80ms;">
+                <h1 class="text-[2.35rem] sm:text-6xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.94] text-ultra-void">
+                    <span data-i18n="hero_title_1">SELAMAT DATANG DI</span> <br>
+                    <span class="text-ultra-silver">VICE CONDO - ROBLOX</span>
+                </h1>
+            </div>
+            <div class="lg:col-span-4 reveal-up" style="--delay: 160ms;">
+                <p data-i18n="hero_desc" class="text-xs sm:text-base text-ultra-slate leading-relaxed mb-4">
+                    Adaptasi dunia terbuka bertema GTA VI pertama di Roblox dengan standar realistis 18+. Tanpa aturan kekanak-kanakan. Bangun kartel, kendalikan distrik, atau melakukan sex dengan perempuanmu.
+                </p>
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[10px] sm:text-xs">
+                    <span class="px-2.5 py-1 bg-ultra-paper border border-ultra-ash rounded-md">60 FPS LOCKED</span>
+                    <span class="px-2.5 py-1 bg-ultra-paper border border-ultra-ash rounded-md">VOICE CHAT 3D</span>
+                </div>
+            </div>
+        </div>
+
+       <!-- LIVE VIDEO CONTAINER (.MP4 + INTERACTIVE MONOCHROME FALLBACK) -->
+        <div id="videoStage" class="reveal-scale relative w-full aspect-[4/3] sm:aspect-video max-h-[640px] rounded-2xl overflow-hidden border border-ultra-ash bg-ultra-paper shadow-xl group select-none">
+            <video id="promoMp4Video"
+                class="w-full h-full object-cover grayscale contrast-125 brightness-95 transition-transform duration-700"
+                autoplay loop muted playsinline preload="auto">
+                <source src="images/gameplay-trailer.mp4" type="video/mp4">
+            </video>
+
+            <canvas id="liveVisualCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+            <div class="absolute inset-0 pointer-events-none p-3 sm:p-8 flex flex-col justify-between bg-gradient-to-t from-white/80 via-transparent to-white/35">
+                <div class="flex items-center justify-between font-mono text-[10px] sm:text-xs text-ultra-void gap-2">
+                    <div class="flex items-center gap-2 bg-white/90 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg border border-ultra-ash truncate">
+                        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-ultra-void animate-ping shrink-0"></span>
+                        <span id="hudModeLabel" class="truncate">LIVE FEED // CAM_01.MP4</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-3 bg-white/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-ultra-ash shrink-0">
+                        <span id="liveClock">21:10:00 WIB</span>
+                        <span>|</span>
+                        <span>3840x2160 RAW</span>
+                    </div>
+                </div>
+
+                <div id="cameraReticle" class="hidden sm:flex w-16 h-16 border border-ultra-void/40 rounded-full items-center justify-center transition-transform duration-150 ease-out self-center">
+                    <div class="w-1.5 h-1.5 bg-ultra-void rounded-full"></div>
+                </div>
+
+                <div class="pointer-events-auto flex items-center justify-end self-end">
+                    <button id="fullscreenBtn" class="p-2.5 sm:p-3 rounded-xl border border-ultra-ash bg-white/95 backdrop-blur-md hover:bg-ultra-paper text-ultra-void shadow-sm active:scale-95 transition-all cursor-pointer" title="Layar Penuh">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KINETIC MARQUEE ULTRALIST ================= -->
+    <div class="border-y border-ultra-ash bg-white py-3.5 overflow-hidden select-none">
+        <div class="marquee-track flex whitespace-nowrap font-mono text-[11px] sm:text-xs tracking-[0.22em] uppercase text-ultra-slate">
+            <span class="mx-6">VICE CONDO | ROBLOX CONDO EDITION</span>
+            <span class="mx-6 text-ultra-void font-bold">• DIRECT SERVER GATEWAY •</span>
+            <span class="mx-6">ROBLOX CONDO OPEN WORLD</span>
+            <span class="mx-6 text-ultra-void font-bold">• NO WHITELIST REQUIRED •</span>
+            <span class="mx-6">VICE CONDO | ROBLOX CONDO EDITION</span>
+            <span class="mx-6 text-ultra-void font-bold">• DIRECT SERVER GATEWAY •</span>
+            <span class="mx-6">ROBLOX CONDO OPEN WORLD</span>
+            <span class="mx-6 text-ultra-void font-bold">• NO WHITELIST REQUIRED •</span>
+        </div>
+    </div>
+
+    <!-- ================= 02. JOIN GAME / DIRECT LAUNCHER MULTI-MAP (DI ATAS MEKANIK) ================= -->
+    <section id="play-now" class="py-14 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
+            <div>
+                <span class="font-mono text-[11px] sm:text-xs uppercase tracking-widest px-3 py-1 bg-ultra-paper border border-ultra-ash rounded-full inline-block mb-3">
+                    02 // DIRECT SERVER ACCESS
+                </span>
+                <h2 data-i18n="play_heading" class="text-2xl sm:text-5xl font-black tracking-tight uppercase">
+                    PILIH SERVER & MASUK KOTA
+                </h2>
+            </div>
+            <p data-i18n="play_desc" class="text-xs sm:text-base text-ultra-slate max-w-md">
+                Pilih dunia operasi Roblox Anda di bawah ini. Tautan server dilindungi secara otomatis—cukup klik tombol luncurkan untuk masuk ke dalam permainan.
+            </p>
+        </div>
+
+        <!-- Grid Kartu Multi-Map (Di-render otomatis dari array ROBLOX_MAPS) -->
+        <div id="multiMapGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- ================= FOOTER ULTRALIST ================= -->
+    <footer class="border-t border-ultra-ash bg-white py-10 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-ultra-slate">
+            <div>
+                <span class="font-bold text-ultra-void">VICE CONDO</span> — <span data-i18n="footer_left">PROYEK INDEPENDEN ROBLOX ROLEPLAY (18+).</span>
+            </div>
+            <div data-i18n="footer_right" class="text-center sm:text-right">
+                TIDAK BERAFILIASI DENGAN ROCKSTAR GAMES ATAU TAKE-TWO INTERACTIVE.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= KONFIGURASI LINK & MAP TERPISAH ================= -->
+    <script src="maps-config.js"></script>
+
+    <!-- ================= SCRIPT UTAMA ================= -->
+    <script>
+        // =====================================================================
+        // HELPER IKON LUCIDE AMAN
+        // =====================================================================
+        function safeCreateIcons() {
+            if (typeof window.lucide !== 'undefined' && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+        safeCreateIcons();
+
+        // Fallback otomatis jika file maps-config.js belum terbaca di mode preview terisolasi
+        const ACTIVE_MAPS = (typeof ROBLOX_MAPS !== 'undefined' && Array.isArray(ROBLOX_MAPS))
+            ? ROBLOX_MAPS
+            : [
+                {
+                    id: "MAP-01",
+                    code: "LEONIDA MAIN CITY // 18+",
+                    title: "VICE CONDO: CORE CITY",
+                    players: "128 / 150 ONLINE",
+                    image: "images/map.jpg",
+                    url: "https://www.roblox.com/games/MASUKKAN_ID_MAP_1_ANDA"
+                },
+                {
+                    id: "MAP-02",
+                    code: "HARDCORE SYNDICATE // 18+",
+                    title: "PORT GELLHORN: CARTEL WARS",
+                    players: "94 / 100 ONLINE",
+                    image: "images/map2.jpg",
+                    url: "https://www.roblox.com/games/MASUKKAN_ID_MAP_2_ANDA"
+                },
+                {
+                    id: "MAP-03",
+                    code: "NIGHT STREET RACING // 18+",
+                    title: "OCEAN STRIP: MIDNIGHT CLUB",
+                    players: "62 / 80 ONLINE",
+                    image: "images/map3.jpg",
+                    url: "https://www.roblox.com/games/MASUKKAN_ID_MAP_3_ANDA"
+                }
+            ];
+
+        // =====================================================================
+        // KAMUS TERJEMAHAN OTOMATIS (DEFAULT BAHASA INGGRIS)
+        // =====================================================================
+        let currentLang = 'en';
+
+        const translations = {
+            id: {
+                langName: 'Bahasa Indonesia',
+                nav_preview: '01. LIVE PREVIEW',
+                nav_access: '02. AKSES MAP',
+                btn_play_now: 'JOIN MAP',
+                server_status: 'STATUS SERVER: ONLINE (248/330 PEMAIN)',
+                rating_label: 'RATING: 18+ DEWASA',
+                genre_label: 'GENRE: SEX HARDCORE',
+                hero_title_1: 'SELAMAT DATANG DI',
+                hero_desc: 'Adaptasi dunia terbuka bertema GTA VI pertama di Roblox dengan standar realistis 18+. Tanpa aturan kekanak-kanakan. Bangun kartel, kendalikan distrik, atau melakukan sex dengan perempuanmu.',
+                btn_switch_cam: 'GANTI KAMERA',
+                hud_hint: 'GESER KURSOR / SENTUH LAYAR UNTUK PARALLAX KAMERA',
+                play_heading: 'PILIH SERVER & MASUK KOTA',
+                play_desc: 'Pilih dunia operasi Roblox Anda di bawah ini. Tautan server dilindungi secara otomatis—cukup klik tombol luncurkan untuk masuk ke dalam permainan.',
+                btn_copy_short: 'SALIN AKSES',
+                btn_launch_roblox: 'MAIN SEKARANG',
+                hidden_url_badge: 'TAUTAN TERENKRIPSI // TERSEMBUNYI',
+                footer_left: 'PROYEK INDEPENDEN ROBLOX ROLEPLAY (18+).',
+                footer_right: 'TIDAK BERAFILIASI DENGAN ROCKSTAR GAMES ATAU TAKE-TWO INTERACTIVE.',
+                toast_copied: 'Tautan akses server berhasil disalin!',
+                toast_launch: 'Membuka gerbang server Roblox...',
+                toast_play: 'Live Feed Dilanjutkan',
+                toast_pause: 'Live Feed Dijeda',
+                toast_cam: 'Beralih ke '
+            },
+            en: {
+                langName: 'English',
+                nav_preview: '01. LIVE PREVIEW',
+                nav_access: '02. MAP ACCESS',
+                btn_play_now: 'JOIN MAP',
+                server_status: 'SERVER STATUS: ONLINE (248/330 PLAYERS)',
+                rating_label: 'RATING: 18+ MATURE',
+                genre_label: 'GENRE: SEX AND HARDCORE',
+                hero_title_1: 'WELCOME TO',
+                hero_desc: 'The first GTA VI-themed open-world adaptation on Roblox, featuring a realistic, 18+ standard. No childish rules. Build a cartel, control districts, or engage in sexual encounters with your women.',
+                btn_switch_cam: 'SWITCH CAM',
+                hud_hint: 'MOVE CURSOR / TOUCH SCREEN FOR CAMERA PARALLAX',
+                play_heading: 'SELECT SERVER & ENTER CITY',
+                play_desc: 'Choose your Roblox operation zone below. Direct server links are masked automatically—simply click play to launch into the game.',
+                btn_copy_short: 'COPY ACCESS',
+                btn_launch_roblox: 'PLAY NOW',
+                hidden_url_badge: 'ENCRYPTED LINK // HIDDEN',
+                footer_left: 'INDEPENDENT ROBLOX ROLEPLAY PROJECT (18+).',
+                footer_right: 'NOT AFFILIATED WITH ROCKSTAR GAMES OR TAKE-TWO INTERACTIVE.',
+                toast_copied: 'Server access link copied to clipboard!',
+                toast_launch: 'Launching Roblox server gateway...',
+                toast_play: 'Live Feed Resumed',
+                toast_pause: 'Live Feed Paused',
+                toast_cam: 'Switched to '
+            }
+        };
+
+        // =====================================================================
+        // RENDER KARTU MULTI-MAP (URL TERSEMBUNYI DI MEMORI JS)
+        // =====================================================================
+        function renderMultiMapCards() {
+            const grid = document.getElementById('multiMapGrid');
+            const dict = translations[currentLang] || translations['en'];
+            if (!grid) return;
+
+            grid.innerHTML = ACTIVE_MAPS.map((mapItem, idx) => `
+                <div class="reveal-up is-visible ultra-card group bg-white border border-ultra-ash rounded-2xl overflow-hidden flex flex-col" style="--delay: ${idx * 80}ms;">
+                    <div class="relative aspect-video w-full bg-ultra-paper overflow-hidden border-b border-ultra-ash">
+                        <img src="${mapItem.image}"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x450/E4E4E7/18181B?text=${encodeURIComponent(mapItem.image)}'"
+                            alt="${mapItem.title}"
+                            class="w-full h-full object-cover grayscale contrast-110 group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-md border border-ultra-ash font-mono text-[10px] font-bold text-ultra-void">
+                            ${mapItem.id}
+                        </div>
+                        <div class="absolute top-3 right-3 bg-ultra-void/90 text-white px-2.5 py-1 rounded-md font-mono text-[10px] flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                            <span>${mapItem.players}</span>
+                        </div>
+                    </div>
+
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="font-mono text-[10px] sm:text-[11px] text-ultra-slate uppercase mb-1">${mapItem.code}</div>
+                            <h3 class="text-lg sm:text-xl font-black uppercase tracking-tight text-ultra-void mb-3">${mapItem.title}</h3>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ultra-paper border border-ultra-ash font-mono text-[10px] text-ultra-slate mb-5 sm:mb-6">
+                                <i data-lucide="lock" class="w-3 h-3 text-ultra-void"></i>
+                                <span>${dict.hidden_url_badge}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 pt-4 border-t border-ultra-ash">
+                            <button type="button" onclick="launchHiddenMap(${idx})"
+                                class="flex-1 py-3 px-4 rounded-xl bg-ultra-void text-white hover:bg-ultra-charcoal font-mono text-xs uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                                <span>${dict.btn_launch_roblox}</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" onclick="copyHiddenMapUrl(${idx})" title="${dict.btn_copy_short}"
+                                class="p-3 rounded-xl border border-ultra-ash bg-ultra-paper hover:bg-ultra-ash text-ultra-void transition-all active:scale-95 cursor-pointer">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            safeCreateIcons();
+        }
+
+        function launchHiddenMap(index) {
+            const targetMap = ACTIVE_MAPS[index];
+            if (!targetMap) return;
+            showToast(translations[currentLang].toast_launch);
+            window.open(targetMap.url, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyHiddenMapUrl(index) {
+            const targetMap = ACTIVE_MAPS[index];
+            if (!targetMap) return;
+            const tempInput = document.createElement('input');
+            tempInput.value = targetMap.url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(translations[currentLang].toast_copied);
+        }
+
+        // =====================================================================
+        // DETEKSI OTOMATIS BAHASA (DEFAULT KE BAHASA INGGRIS 'en')
+        // =====================================================================
+        function detectUserRegionLanguage() {
+            return 'en';
+        }
+
+        function applyLanguage(langCode, notifyUser = false) {
+            const dict = translations[langCode] || translations['en'];
+            currentLang = langCode;
+            document.documentElement.lang = langCode;
+
+            const selector = document.getElementById('langSelector');
+            if (selector) selector.value = langCode;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    if (key === 'btn_switch_cam') {
+                        el.textContent = `${dict[key]} [0${currentCam + 1}/03]`;
+                    } else {
+                        el.textContent = dict[key];
+                    }
+                }
+            });
+
+            renderMultiMapCards();
+
+            if (notifyUser) {
+                showToast(`Bahasa / Language: ${dict.langName}`);
+            }
+        }
+
+        const langSelectorEl = document.getElementById('langSelector');
+        if (langSelectorEl) {
+            langSelectorEl.addEventListener('change', (e) => {
+                applyLanguage(e.target.value, true);
+            });
+        }
+
+        // =====================================================================
+        // NOTIFIKASI TOAST, NAVIGASI MOBILE & JAM REALTIME
+        // =====================================================================
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastText = document.getElementById('toastText');
+            if (!toast || !toastText) return;
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        setInterval(() => {
+            const now = new Date();
+            const clockEl = document.getElementById('liveClock');
+            if (clockEl) clockEl.textContent = now.toLocaleTimeString('id-ID') + ' WIB';
+        }, 1000);
+
+        // =====================================================================
+        // LIVE MP4 VIDEO + PROCEDURAL MONOCHROME CITY ENGINE
+        // =====================================================================
+        const videoEl = document.getElementById('promoMp4Video');
+        const canvas = document.getElementById('liveVisualCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        const videoStage = document.getElementById('videoStage');
+        const reticle = document.getElementById('cameraReticle');
+        const hudModeLabel = document.getElementById('hudModeLabel');
+
+        let isPlaying = true;
+        let currentCam = 0;
+        let hasMp4Loaded = false;
+        let pointerX = 0.5;
+        let pointerY = 0.5;
+
+        const camProfiles = [
+            { name: 'CAM_01_OCEAN_DRIVE', speed: 1.2, density: 42 },
+            { name: 'CAM_02_DOWNTOWN_HEIST', speed: 2.1, density: 65 },
+            { name: 'CAM_03_PORT_NIGHT_CHASE', speed: 3.0, density: 30 }
+        ];
+
+        if (videoEl) {
+            videoEl.addEventListener('loadeddata', () => {
+                if (videoEl.readyState >= 2) {
+                    hasMp4Loaded = true;
+                    if (canvas) canvas.style.opacity = '0.18';
+                }
+            });
+        }
+
+        function resizeCanvas() {
+            if (!videoStage || !canvas) return;
+            const rect = videoStage.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function updatePointer(clientX, clientY) {
+            if (!videoStage) return;
+            const rect = videoStage.getBoundingClientRect();
+            pointerX = (clientX - rect.left) / rect.width;
+            pointerY = (clientY - rect.top) / rect.height;
+
+            const moveX = (pointerX - 0.5) * 40;
+            const moveY = (pointerY - 0.5) * 25;
+            if (reticle) reticle.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            if (hasMp4Loaded && videoEl) {
+                videoEl.style.transform = `scale(1.06) translate(${-moveX * 0.3}px, ${-moveY * 0.3}px)`;
+            }
+        }
+
+        if (videoStage) {
+            videoStage.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+            videoStage.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+        }
+
+        // Pengecekan aman agar tidak error saat tombol tidak ada di DOM
+        const togglePlayBtn = document.getElementById('togglePlayBtn');
+        if (togglePlayBtn) {
+            togglePlayBtn.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                const icon = document.getElementById('playPauseIcon');
+                if (isPlaying) {
+                    if (videoEl) videoEl.play().catch(() => {});
+                    if (icon) icon.setAttribute('data-lucide', 'pause');
+                    showToast(translations[currentLang].toast_play);
+                } else {
+                    if (videoEl) videoEl.pause();
+                    if (icon) icon.setAttribute('data-lucide', 'play');
+                    showToast(translations[currentLang].toast_pause);
+                }
+                safeCreateIcons();
+            });
+        }
+
+        const switchCamBtn = document.getElementById('switchCamBtn');
+        if (switchCamBtn) {
+            switchCamBtn.addEventListener('click', (e) => {
+                currentCam = (currentCam + 1) % camProfiles.length;
+                if (hudModeLabel) hudModeLabel.textContent = `LIVE FEED // ${camProfiles[currentCam].name}`;
+                e.target.textContent = `${translations[currentLang].btn_switch_cam} [0${currentCam + 1}/03]`;
+                showToast(translations[currentLang].toast_cam + camProfiles[currentCam].name);
+            });
+        }
+
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+        if (fullscreenBtn && videoStage) {
+            fullscreenBtn.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    videoStage.requestFullscreen().catch(() => {});
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                }
+            });
+        }
+
+        let frameTick = 0;
+        const particles = Array.from({ length: 70 }, () => ({
+            x: Math.random(),
+            y: Math.random(),
+            z: Math.random() * 0.8 + 0.2,
+            len: Math.random() * 60 + 20
+        }));
+
+        function animateLiveScene() {
+            if (isPlaying && ctx && canvas) {
+                frameTick += 0.015 * camProfiles[currentCam].speed;
+                const w = canvas.width;
+                const h = canvas.height;
+
+                ctx.clearRect(0, 0, w, h);
+
+                if (!hasMp4Loaded) {
+                    const grad = ctx.createLinearGradient(0, 0, 0, h);
+                    grad.addColorStop(0, '#F4F4F5');
+                    grad.addColorStop(0.55, '#E4E4E7');
+                    grad.addColorStop(1, '#D4D4D8');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                }
+
+                const horizonY = h * (0.48 + (pointerY - 0.5) * 0.12);
+                const vanishX = w * (0.5 + (pointerX - 0.5) * 0.25);
+
+                if (!hasMp4Loaded) {
+                    const buildingCount = 18;
+                    for (let i = 0; i < buildingCount; i++) {
+                        const bx = ((i / buildingCount) * w * 1.2) - (pointerX * 60);
+                        const bw = (w / buildingCount) * 0.75;
+                        const bh = (Math.sin(i * 1.7 + currentCam) * 0.5 + 0.6) * (h * 0.34);
+                        ctx.fillStyle = i % 2 === 0 ? 'rgba(39, 39, 42, 0.14)' : 'rgba(113, 113, 122, 0.18)';
+                        ctx.fillRect(bx, horizonY - bh, bw, bh);
+
+                        ctx.strokeStyle = 'rgba(24, 24, 27, 0.25)';
+                        ctx.lineWidth = 1;
+                        ctx.strokeRect(bx, horizonY - bh, bw, bh);
+                    }
+                }
+
+                ctx.strokeStyle = 'rgba(24, 24, 27, 0.22)';
+                ctx.lineWidth = 1;
+                for (let i = -8; i <= 8; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(vanishX + i * 18, horizonY);
+                    ctx.lineTo(vanishX + i * 140, h);
+                    ctx.stroke();
+                }
+
+                for (let j = 0; j < 10; j++) {
+                    const progress = ((frameTick * 0.5 + j / 10) % 1);
+                    const yPos = horizonY + Math.pow(progress, 2.2) * (h - horizonY);
+                    ctx.beginPath();
+                    ctx.moveTo(0, yPos);
+                    ctx.lineTo(w, yPos);
+                    ctx.strokeStyle = `rgba(24, 24, 27, ${progress * 0.25})`;
+                    ctx.stroke();
+                }
+
+                particles.slice(0, camProfiles[currentCam].density).forEach((p, idx) => {
+                    p.x += (idx % 2 === 0 ? 0.003 : -0.003) * camProfiles[currentCam].speed;
+                    if (p.x > 1.1) p.x = -0.1;
+                    if (p.x < -0.1) p.x = 1.1;
+
+                    const px = p.x * w;
+                    const py = horizonY + (p.y * (h - horizonY) * 0.85);
+                    ctx.fillStyle = idx % 3 === 0 ? 'rgba(18, 18, 20, 0.65)' : 'rgba(255, 255, 255, 0.9)';
+                    ctx.fillRect(px, py, p.len * p.z * 0.4, 2.5);
+                });
+            }
+            requestAnimationFrame(animateLiveScene);
+        }
+
+        // =====================================================================
+        // ENGINE ANIMASI ULTRALIST (SCROLL REVEAL & MAGNETIC INTERACTION)
+        // =====================================================================
+        function initUltralistAnimations() {
+            const revealElements = document.querySelectorAll('.reveal-up, .reveal-scale');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('is-visible'));
+            }
+
+            if (window.matchMedia('(pointer: fine)').matches) {
+                document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                    btn.addEventListener('mousemove', (e) => {
+                        const rect = btn.getBoundingClientRect();
+                        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+                        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+                        btn.style.transform = `translate(${x}px, ${y}px)`;
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = 'translate(0px, 0px)';
+                    });
+                });
+            }
+        }
+
+        // Inisialisasi Lengkap
+        const detectedLang = detectUserRegionLanguage();
+        applyLanguage(detectedLang, false);
+        initUltralistAnimations();
+        safeCreateIcons();
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            animateLiveScene();
+            safeCreateIcons();
+        });
+    </script>
+</body>
+</html>
